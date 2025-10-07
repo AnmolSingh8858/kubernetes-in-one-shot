@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nginx-backup-cronjob
+  namespace: nginx
+spec:
+  # yaha schedule set hota hai (cron format)
+  # "*/5 * * * *" = har 5 minute me chalega
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: backup
+            image: busybox
+            command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Starting backup at $(date)"
+              mkdir -p /backup
+              cp -r /data/* /backup/ || echo "No data to backup"
+              echo "Backup completed at $(date)"
+            volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: backup
+              mountPath: /backup
+          volumes:
+          - name: data
+            emptyDir: {}   # yaha tum chahe to PVC mount kar sakte ho
+          - name: backup
+            emptyDir: {}   # backup store ke liye PVC bhi use ho sakta hai
+

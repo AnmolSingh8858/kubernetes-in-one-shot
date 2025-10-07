@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: apache-manager-binding
+  namespace: nginx
+subjects:
+  - kind: ServiceAccount
+    name: apache-user
+    namespace: nginx
+roleRef:
+  kind: Role
+  name: apache-manager       # Make sure this Role exists in 'nginx' namespace
+  apiGroup: rbac.authorization.k8s.io
+

@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nginx-job-v2       # purane job se alag name
+  namespace: nginx
+  labels:
+    app: nginx
+spec:
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        command: ["/bin/sh", "-c", "echo 'Hello from Nginx Job!' && sleep 10"]
+
